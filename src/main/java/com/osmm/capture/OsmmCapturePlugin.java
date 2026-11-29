@@ -93,7 +93,7 @@ import org.slf4j.LoggerFactory;
 	name = "OSMM Recording",
 	description = "Records fights to a JSON-lines file for Old School Movie Maker",
 	tags = {"record", "capture", "developer", "osmm"},
-	internalName = "osmm-capture"   // -> .runelite/plugin-data/osmm-capture (recordings in its recordings/)
+	internalName = "osmm-recording"   // -> .runelite/plugin-data/osmm-recording (recordings in its recordings/); the hub's name for it
 )
 public class OsmmCapturePlugin extends Plugin
 {

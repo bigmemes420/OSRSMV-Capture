@@ -8,8 +8,9 @@ It only reads what your client already knows and writes it to your computer. It 
 or presses keys, and shows nothing in game but a small recording indicator and its own chat lines about recordings
 (started, noted, stopped, or why not).
 
-Recordings go to `%USERPROFILE%\.runelite\plugin-data\osmm-capture\recordings\`. Ones saved by an earlier version
-(one folder up) are moved there when the plugin starts.
+Recordings go to `%USERPROFILE%\.runelite\plugin-data\osmm-recording\recordings\`. Ones saved by an earlier version
+(one folder up) are moved there when the plugin starts. Versions from before the Plugin Hub saved to `osmm-capture\`
+instead; the plugin can't reach that folder, but Old School Movie Maker still finds recordings in either.
 
 ## Running it
 
@@ -70,7 +71,8 @@ inside game messages ("You have defeated …"). Old School Movie Maker shows the
   code in one recording, the later one gets a longer code; and if the key file can't be read or saved, the chat says
   so and that session's codes won't match other recordings'.
 - **The codes come from a secret key** in `anonymise.key`, made the first time it's needed. It's kept in
-  `osmm-capture\`, outside the `recordings\` folder, so sharing that folder doesn't share the key. It never leaves
+  `osmm-recording\`, outside the `recordings\` folder, so sharing that folder doesn't share the key (one made before
+  the Plugin Hub is in `osmm-capture\`: move it across before starting the plugin to keep the same codes). It never leaves
   your computer and isn't kept in RuneLite's settings. Don't share it: with it, a name can be matched to its code.
   Deleting it gives everyone new codes after the next restart.
 - **What stays:** NPC names, your labels and notes as you typed them, a game message's name of a player who was never
