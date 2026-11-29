@@ -33,7 +33,8 @@ Click the red dot on RuneLite's sidebar to open the panel.
 - **Start** and **Stop** a recording. A **Label** is optional and goes in the file.
 - While recording, type a **Note** and press **Add note** (or Enter) to mark a moment, e.g. `barrage while walking`.
 - **Recordings** lists your captures, newest first. Click one to edit its label and notes, or delete it; **Back**
-  returns to the list. **Open folder** shows where they're saved. Edits are saved beside the recording in
+  returns to the list. **Copy folder path** copies where they're saved, to paste into File Explorer's address bar.
+  Edits are saved beside the recording in
   `<name>.notes.json`; the recording itself isn't changed.
 
 Chat commands do the same: `::rec start <label>`, `::rec note <text>`, `::rec stop`, and `::rec` for the status.

@@ -11,6 +11,8 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.RenderingHints;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -39,7 +41,6 @@ import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.util.Filepath;
-import net.runelite.client.util.LinkBrowser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -127,10 +128,10 @@ final class OsmmCapturePanel extends PluginPanel
 		mainView.add(statusBox(), row(m++, 0));
 		mainView.add(liveBox(), row(m++, 6));
 		mainView.add(recordingsBox(), row(m++, 10));
-		JButton open = new JButton("Open folder");
-		open.setToolTipText("The folder the recordings are saved in");
-		open.addActionListener(e -> openFolder());
-		mainView.add(open, row(m++, 6));
+		JButton copy = new JButton("Copy folder path");
+		copy.setToolTipText("Copies where the recordings are saved, to paste into File Explorer");
+		copy.addActionListener(e -> copyFolderPath(copy));
+		mainView.add(copy, row(m++, 6));
 		add(mainView, row(y++, 6));
 		add(editorBox(), row(y++, 6));
 
@@ -638,7 +639,9 @@ final class OsmmCapturePanel extends PluginPanel
 		});
 	}
 
-	private void openFolder()
+	// The recordings folder's path on the clipboard (hub plugins can't open a folder themselves), made first if missing so
+	// the path leads somewhere; the button says so for a moment.
+	private void copyFolderPath(JButton button)
 	{
 		run(() ->
 		{
@@ -646,16 +649,28 @@ final class OsmmCapturePanel extends PluginPanel
 			{
 				Filepath dir = files.dir();
 				dir.createDirectories();
-				LinkBrowser.open(dir.toString());   // (its own thread; it says so itself if it can't)
+				String path = dir.toString();
+				SwingUtilities.invokeLater(() ->
+				{
+					try
+					{
+						Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(path), null);
+						button.setText("Copied");
+						Timer back = new Timer(1500, e -> button.setText("Copy folder path"));
+						back.setRepeats(false);
+						back.start();
+					}
+					catch (IllegalStateException ex)   // (the clipboard's busy)
+					{
+						JOptionPane.showMessageDialog(this, "Couldn't copy it. The folder is:\n" + path, "Recordings folder", JOptionPane.INFORMATION_MESSAGE);
+					}
+				});
 			}
 			catch (IOException | RuntimeException ex)
 			{
 				log.debug("osmm-capture: can't make the folder", ex);
-				SwingUtilities.invokeLater(() ->
-				{
-					editMessage.setForeground(RED);
-					editMessage.setText("Couldn't open the folder: " + ex.getMessage());
-				});
+				SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this,
+					"Couldn't make the recordings folder: " + ex.getMessage(), "Recordings folder", JOptionPane.ERROR_MESSAGE));
 			}
 		});
 	}

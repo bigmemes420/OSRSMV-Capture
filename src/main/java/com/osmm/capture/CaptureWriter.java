@@ -98,9 +98,11 @@ final class CaptureWriter
 				}
 			}
 		}
-		catch (InterruptedException e)
+		catch (InterruptedException e)   // (nothing interrupts it; if something did, the thread just ends)
 		{
-			Thread.currentThread().interrupt();
+			stopped = true;
+			queue.clear();
+			log.debug("osmm-capture: stopped writing {}: interrupted", name);
 		}
 		catch (Exception e)   // IOException, or IllegalArgumentException from a bad name
 		{
